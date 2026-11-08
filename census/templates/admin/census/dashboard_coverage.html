@@ -1,0 +1,94 @@
+{% extends "admin/base_site.html" %}
+{% load l10n %}
+
+{% block extrastyle %}
+{{ block.super }}
+<style>
+  .dash { --bar: #2a78d6; --track: #e1e0d9; --track-hover: #c3c2b7; max-width: 900px; }
+  @media (prefers-color-scheme: dark) {
+    html:not([data-theme="light"]) .dash { --bar: #3987e5; --track: #2c2c2a; --track-hover: #52514e; }
+  }
+  html[data-theme="dark"] .dash { --bar: #3987e5; --track: #2c2c2a; --track-hover: #52514e; }
+
+  .dash-filters { display: flex; flex-wrap: wrap; gap: 16px; align-items: end; margin-bottom: 16px; }
+  .dash-filters label { display: block; font-weight: 600; margin-bottom: 4px; color: var(--body-quiet-color); }
+  .dash-intro { color: var(--body-quiet-color); margin: 0 0 16px; }
+
+  /* The chart is a table: one row per field, so it is also the accessible data view */
+  table.coverage { width: 100%; border-collapse: collapse; }
+  table.coverage th, table.coverage td { border: none; background: none; padding: 5px 8px; vertical-align: middle; }
+  table.coverage thead th { color: var(--body-quiet-color); font-weight: 600; font-size: 0.8125rem;
+    text-transform: none; border-bottom: 1px solid var(--hairline-color); }
+  table.coverage tbody th { font-weight: normal; color: var(--body-fg); white-space: nowrap; text-align: left; }
+  table.coverage .note { display: block; color: var(--body-quiet-color); font-size: 0.75rem; white-space: normal; }
+  table.coverage td.bar-cell { width: 55%; }
+  table.coverage td.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; color: var(--body-fg); }
+  .track { position: relative; height: 16px; background: var(--track); border-radius: 0 4px 4px 0; }
+  /* Square at the baseline (left), 4px rounded data end */
+  .fill { position: relative; z-index: 1; height: 100%; background: var(--bar); border-radius: 0 4px 4px 0; }
+  /* Gray (missing) part of the track: links to the farms without this information */
+  .track a.missing { position: absolute; top: 0; bottom: 0; right: 0; border-radius: 0 4px 4px 0; }
+  .track a.missing:hover, .track a.missing:focus-visible { background: var(--track-hover); }
+  .track a.missing:focus-visible { outline: 2px solid var(--body-fg); outline-offset: 2px; }
+  table.coverage tbody tr.group th { padding-top: 16px; font-weight: 600; color: var(--body-fg);
+    border-bottom: 1px solid var(--hairline-color); }
+  table.coverage tbody tr.group:hover th { background: none; }
+  table.coverage tbody tr:hover th, table.coverage tbody tr:hover td { background: var(--darkened-bg); }
+</style>
+{% endblock %}
+
+{% block breadcrumbs %}
+<div class="breadcrumbs">
+  <a href="{% url 'admin:index' %}">Accueil</a> › Tableau de bord › Complétude
+</div>
+{% endblock %}
+
+{% block content %}
+<div id="content-main" class="dash">
+  {% include "admin/census/_dashboard_tabs.html" %}
+
+  <form method="get" class="dash-filters">
+    <div>
+      <label for="id_validation">Validation</label>
+      <select name="validation" id="id_validation" onchange="this.form.submit()">
+        {% for key, label in validation_filters %}<option value="{{ key }}"{% if key == validation %} selected{% endif %}>{{ label }}</option>{% endfor %}
+      </select>
+    </div>
+    <noscript><input type="submit" value="Appliquer"></noscript>
+  </form>
+
+  <p class="dash-intro">
+    Part des {{ n_farms }} ferme{{ n_farms|pluralize }} sélectionnée{{ n_farms|pluralize }} ayant complété chaque champ
+    du formulaire. Cliquer sur la partie grise d'une barre (ou sur le nombre de fermes manquantes) affiche
+    la liste des fermes pour lesquelles l'information manque.
+  </p>
+
+  <table class="coverage">
+    <thead>
+      <tr><th scope="col">Champ</th><th scope="col">Complétude</th><th scope="col" class="num">Renseigné</th>
+        <th scope="col" class="num">Manquant</th></tr>
+    </thead>
+    {% for group in groups %}
+    <tbody>
+      <tr class="group"><th scope="colgroup" colspan="4">{{ group.label }}</th></tr>
+      {% for row in group.rows %}
+      <tr>
+        <th scope="row">{{ row.label }}{% if row.note %}<span class="note">{{ row.note }}</span>{% endif %}</th>
+        <td class="bar-cell">
+          <div class="track" title="{{ row.label }} : {{ row.text }}">
+            {% localize off %}<div class="fill" style="width: {{ row.bar_width }}%"></div>
+            {% if row.missing_url %}<a class="missing" href="{{ row.missing_url }}" style="left: {{ row.bar_width }}%"
+               title="{{ row.missing }} ferme{{ row.missing|pluralize }} sans « {{ row.label }} » : voir la liste"
+               aria-label="{{ row.missing }} ferme{{ row.missing|pluralize }} sans « {{ row.label }} », voir la liste"></a>{% endif %}
+            {% endlocalize %}
+          </div>
+        </td>
+        <td class="num">{{ row.text }}</td>
+        <td class="num">{% if row.missing_url %}<a href="{{ row.missing_url }}">{{ row.missing }}</a>{% else %}0{% endif %}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+    {% endfor %}
+  </table>
+</div>
+{% endblock %}

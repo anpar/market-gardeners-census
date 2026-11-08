@@ -6,7 +6,22 @@
     <table>
       <caption>Tableau de bord</caption>
       <tr>
-        <th scope="row"><a href="{% url 'admin-dashboard' %}">Histogramme des surfaces des fermes</a></th>
+        <th scope="row"><a href="{% url 'admin-dashboard-histogram' 'area' %}">Histogramme des surfaces des fermes</a></th>
+      </tr>
+      <tr>
+        <th scope="row"><a href="{% url 'admin-dashboard-histogram' 'fte' %}">Histogramme des ETP rémunérés</a></th>
+      </tr>
+      <tr>
+        <th scope="row"><a href="{% url 'admin-dashboard-histogram' 'start_year' %}">Installations et cessations par année</a></th>
+      </tr>
+      <tr>
+        <th scope="row"><a href="{% url 'admin-dashboard-categories' 'production' %}">Mode de production</a></th>
+      </tr>
+      <tr>
+        <th scope="row"><a href="{% url 'admin-dashboard-map' %}">Carte des fermes</a></th>
+      </tr>
+      <tr>
+        <th scope="row"><a href="{% url 'admin-dashboard-coverage' %}">Complétude des données</a></th>
       </tr>
     </table>
   </div>

@@ -4,11 +4,11 @@
 {% block extrastyle %}
 {{ block.super }}
 <style>
-  .dash { --bar: #2a78d6; --bar-hover: #1c5cab; --grid: #e1e0d9; max-width: 760px; }
+  .dash { --bar: #2a78d6; --bar-hover: #1c5cab; --neg: #e34948; --neg-hover: #b8302f; --grid: #e1e0d9; max-width: 760px; }
   @media (prefers-color-scheme: dark) {
-    html:not([data-theme="light"]) .dash { --bar: #3987e5; --bar-hover: #6da7ec; --grid: #2c2c2a; }
+    html:not([data-theme="light"]) .dash { --bar: #3987e5; --bar-hover: #6da7ec; --neg: #e66767; --neg-hover: #f09a9a; --grid: #2c2c2a; }
   }
-  html[data-theme="dark"] .dash { --bar: #3987e5; --bar-hover: #6da7ec; --grid: #2c2c2a; }
+  html[data-theme="dark"] .dash { --bar: #3987e5; --bar-hover: #6da7ec; --neg: #e66767; --neg-hover: #f09a9a; --grid: #2c2c2a; }
 
   .dash-filters { display: flex; flex-wrap: wrap; gap: 16px; align-items: end; margin-bottom: 20px; }
   .dash-filters label { display: block; font-weight: 600; margin-bottom: 4px; color: var(--body-quiet-color); }
@@ -16,6 +16,7 @@
   .dash-kpis { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 20px; }
   .dash-kpi { border: 1px solid var(--hairline-color); border-radius: 4px; padding: 10px 14px; min-width: 120px; }
   .dash-kpi .label { color: var(--body-quiet-color); font-size: 0.8125rem; }
+  .dash-kpi .hint { color: var(--body-quiet-color); font-size: 0.75rem; max-width: 190px; margin-top: 2px; }
   .dash-kpi .value { color: var(--body-fg); font-size: 1.5rem; font-weight: 600; font-variant-numeric: tabular-nums; }
 
   .dash-chart { position: relative; }
@@ -26,8 +27,16 @@
   .dash-chart text.axis-title { fill: var(--body-fg); font-size: 12px; }
   .dash-chart .bar { fill: var(--bar); }
   .dash-chart .hit { fill: transparent; cursor: default; outline: none; }
+  .dash-chart .hit.link { cursor: pointer; }
+  .dash-chart a { outline: none; }
+  .dash-chart .bar.neg { fill: var(--neg); }
   .dash-chart g.slot:hover .bar, .dash-chart g.slot:focus-within .bar { fill: var(--bar-hover); }
-  .dash-chart g.slot:focus-within .hit { stroke: var(--body-fg); stroke-width: 1; stroke-dasharray: 3 3; }
+  .dash-chart g.slot:hover .bar.neg, .dash-chart g.slot:focus-within .bar.neg { fill: var(--neg-hover); }
+  .dash-chart .hit:focus, .dash-chart a:focus .hit { stroke: var(--body-fg); stroke-width: 1; stroke-dasharray: 3 3; }
+
+  .dash-legend { display: flex; flex-wrap: wrap; gap: 6px 20px; margin: 0 0 8px; color: var(--body-fg); }
+  .dash-legend .swatch { display: inline-block; width: 12px; height: 12px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+  .dash-legend .muted { color: var(--body-quiet-color); }
 
   .dash-tooltip { position: absolute; pointer-events: none; display: none; background: var(--body-bg);
     color: var(--body-fg); border: 1px solid var(--hairline-color); border-radius: 4px; padding: 6px 10px;
@@ -41,30 +50,26 @@
 
 {% block breadcrumbs %}
 <div class="breadcrumbs">
-  <a href="{% url 'admin:index' %}">Accueil</a> › Tableau de bord
+  <a href="{% url 'admin:index' %}">Accueil</a> › Tableau de bord › {{ config.tab }}
 </div>
 {% endblock %}
 
 {% block content %}
 <div id="content-main" class="dash">
 
+  {% include "admin/census/_dashboard_tabs.html" %}
+
   <form method="get" class="dash-filters">
     <div>
-      <label for="id_scope">Fermes</label>
-      <select name="scope" id="id_scope" onchange="this.form.submit()">
-        {% for key, label in scopes %}<option value="{{ key }}"{% if key == scope %} selected{% endif %}>{{ label }}</option>{% endfor %}
-      </select>
-    </div>
-    <div>
-      <label for="id_width">Largeur des classes (ha)</label>
+      <label for="id_width">{{ config.width_label }}</label>
       <select name="width" id="id_width" onchange="this.form.submit()">
         {% for value, label in bin_widths %}<option value="{{ value }}"{% if value == bin_width %} selected{% endif %}>{{ label }}</option>{% endfor %}
       </select>
     </div>
     <div>
-      <label for="id_max">Regrouper au-delà de (ha)</label>
+      <label for="id_max">{{ config.cap_label }}</label>
       <select name="max" id="id_max" onchange="this.form.submit()">
-        {% for value, label in max_areas %}<option value="{{ value }}"{% if value == max_area %} selected{% endif %}>{{ label }}</option>{% endfor %}
+        {% for value, label in max_values %}<option value="{{ value }}"{% if value == max_value %} selected{% endif %}>{{ label }}</option>{% endfor %}
       </select>
     </div>
     <noscript><input type="submit" value="Appliquer"></noscript>
@@ -72,27 +77,42 @@
 
   {% if stats %}
   <div class="dash-kpis">
-    <div class="dash-kpi"><div class="label">Fermes avec surface</div><div class="value">{{ stats.count }}</div></div>
-    <div class="dash-kpi"><div class="label">Surface médiane</div><div class="value">{{ stats.median }} ha</div></div>
-    <div class="dash-kpi"><div class="label">Surface moyenne</div><div class="value">{{ stats.mean }} ha</div></div>
-    <div class="dash-kpi"><div class="label">Surface totale</div><div class="value">{{ stats.total }} ha</div></div>
+    {% for label, value, hint in stats %}
+    <div class="dash-kpi"><div class="label">{{ label }}</div><div class="value">{{ value }}</div>
+      {% if hint %}<div class="hint">{{ hint }}</div>{% endif %}</div>
+    {% endfor %}
   </div>
 
-  <h2>Distribution des surfaces maraîchères</h2>
-  <div class="dash-chart" id="dash-chart">
+  <h2>{{ config.heading }}</h2>
+  {% if chart.has_neg %}
+  <div class="dash-legend" aria-label="Légende">
+    <span><span class="swatch" style="background: var(--bar)"></span>{{ config.series_label }}
+      <span class="muted">(fermes actives, vers le haut)</span></span>
+    <span><span class="swatch" style="background: var(--neg)"></span>{{ negative.label }}
+      <span class="muted">(fermes arrêtées, vers le bas)</span></span>
+  </div>
+  {% endif %}
+  <div class="dash-chart" id="dash-chart" data-series-label="{{ config.series_label|lower }}" data-neg-label="{{ negative.label|lower }}">
     {% localize off %}<svg viewBox="0 0 {{ chart.width }} {{ chart.height }}" role="img"
-         aria-label="Histogramme du nombre de fermes par classe de surface (ha)">
+         aria-label="Histogramme : {{ config.heading }}{{ unit_paren }}">
       {% for t in chart.ticks %}
         <line class="grid" x1="{{ chart.x_left }}" x2="{{ chart.x_right }}" y1="{{ t.y }}" y2="{{ t.y }}"/>
         <text x="{{ chart.x_left|add:'-6' }}" y="{{ t.y }}" text-anchor="end" dominant-baseline="middle">{{ t.value }}</text>
       {% endfor %}
 
       {% for b in chart.bars %}
-        <g class="slot">
+        <g class="slot" data-label="{{ b.label }}{{ unit_suffix }}" data-count="{{ b.count }}"{% if b.neg %} data-neg-count="{{ b.neg.count }}"{% endif %}>
+          {% if b.url %}<a href="{{ b.url }}" aria-label="{{ b.label }}{{ unit_suffix }} : {{ b.count }} ferme{{ b.count|pluralize }}{% if chart.has_neg %} ({{ config.series_label|lower }}){% endif %}, voir la liste">{% endif %}
           {% if b.path %}<path class="bar" d="{{ b.path }}"/>{% endif %}
-          <rect class="hit" x="{{ b.hit_x }}" y="{{ chart.plot_top }}" width="{{ b.hit_w }}" height="{{ chart.plot_h }}"
-                tabindex="0" data-label="{{ b.label }} ha" data-count="{{ b.count }}"
-                aria-label="{{ b.label }} ha : {{ b.count }} ferme{{ b.count|pluralize }}"/>
+          <rect class="hit{% if b.url %} link{% endif %}" x="{{ b.hit_x }}" y="{{ chart.plot_top }}" width="{{ b.hit_w }}" height="{{ chart.pos_h }}"
+                {% if not b.url %}tabindex="0" aria-label="{{ b.label }}{{ unit_suffix }} : 0 ferme"{% endif %}/>
+          {% if b.url %}</a>{% endif %}
+          {% if b.neg %}
+            {% if b.neg.url %}<a href="{{ b.neg.url }}" aria-label="{{ b.label }} : {{ b.neg.count }} {{ negative.label|lower }}, voir la liste">{% endif %}
+            {% if b.neg.path %}<path class="bar neg" d="{{ b.neg.path }}"/>{% endif %}
+            <rect class="hit{% if b.neg.url %} link{% endif %}" x="{{ b.hit_x }}" y="{{ chart.baseline }}" width="{{ b.hit_w }}" height="{{ chart.neg_h }}"/>
+            {% if b.neg.url %}</a>{% endif %}
+          {% endif %}
           {% if b.show_label %}
             <text x="{{ b.label_x }}" y="{{ chart.x_label_y }}" text-anchor="middle">{{ b.label }}</text>
           {% endif %}
@@ -100,27 +120,36 @@
       {% endfor %}
 
       <line class="axis" x1="{{ chart.x_left }}" x2="{{ chart.x_right }}" y1="{{ chart.baseline }}" y2="{{ chart.baseline }}"/>
-      <text class="axis-title" x="{{ chart.x_title_x }}" y="{{ chart.x_title_y }}" text-anchor="middle">Surface dédiée aux légumes (ha)</text>
+      <text class="axis-title" x="{{ chart.x_title_x }}" y="{{ chart.x_title_y }}" text-anchor="middle">{{ config.x_title }}</text>
       <text class="axis-title" x="{{ chart.y_title_x }}" y="{{ chart.y_title_y }}" text-anchor="middle"
             transform="rotate(-90 {{ chart.y_title_x }} {{ chart.y_title_y }})">Nombre de fermes</text>
     </svg>{% endlocalize %}
     <div class="dash-tooltip" id="dash-tooltip" role="status"></div>
   </div>
   {% else %}
-  <p>Aucune ferme avec une surface renseignée.</p>
+  <p>Aucune ferme avec une valeur renseignée.</p>
   {% endif %}
 
+  {% if chart.has_neg %}
+  <p class="dash-note">Installations : fermes actives, selon leur année d'installation.
+    Cessations : toutes les fermes ayant arrêté leur activité (y compris celles cachées depuis), selon leur année de fin.</p>
+  {% endif %}
   {% if n_missing %}
-  <p class="dash-note">{{ n_missing }} ferme{{ n_missing|pluralize }} sans surface renseignée (non comptée{{ n_missing|pluralize }}).</p>
+  <p class="dash-note">{{ n_missing }} ferme{{ n_missing|pluralize }} {{ config.missing_label }} (non comptée{{ n_missing|pluralize }}).</p>
   {% endif %}
 
   {% if stats %}
   <details>
     <summary>Voir les données sous forme de tableau</summary>
     <table>
-      <thead><tr><th>Surface (ha)</th><th class="num">Nombre de fermes</th></tr></thead>
+      <thead><tr><th>{% firstof config.bin_header config.tab %}{{ unit_paren }}</th>
+        <th class="num">{% if chart.has_neg %}{{ config.series_label }}{% else %}Nombre de fermes{% endif %}</th>
+        {% if chart.has_neg %}<th class="num">{{ negative.label }}</th>{% endif %}</tr></thead>
       <tbody>
-        {% for b in bins %}<tr><td>{{ b.label }}</td><td class="num">{{ b.count }}</td></tr>{% endfor %}
+        {% for b in chart.bars %}<tr><td>{{ b.label }}</td>
+          <td class="num">{% if b.url %}<a href="{{ b.url }}">{{ b.count }}</a>{% else %}{{ b.count }}{% endif %}</td>
+          {% if b.neg %}<td class="num">{% if b.neg.url %}<a href="{{ b.neg.url }}">{{ b.neg.count }}</a>{% else %}{{ b.neg.count }}{% endif %}</td>{% endif %}
+        </tr>{% endfor %}
       </tbody>
     </table>
   </details>
@@ -134,11 +163,34 @@
   const tip = document.getElementById("dash-tooltip");
   const svg = chart.querySelector("svg");
 
-  function show(rect) {
-    const n = Number(rect.dataset.count);
-    tip.innerHTML = rect.dataset.label + " : <strong>" + n + "</strong> ferme" + (n > 1 ? "s" : "");
-    const box = rect.getBoundingClientRect();
-    const bar = rect.parentNode.querySelector(".bar");
+  // Labels come from server-escaped data attributes; tooltip text is built with textContent
+  const seriesLabel = chart.dataset.seriesLabel;
+  const negLabel = chart.dataset.negLabel;
+
+  function line(n, label) {
+    const div = document.createElement("div");
+    const strong = document.createElement("strong");
+    strong.textContent = n;
+    div.append(strong, " ferme" + (n > 1 ? "s" : "") + (label ? " (" + label + ")" : ""));
+    return div;
+  }
+
+  function show(slot, isLink) {
+    const d = slot.dataset;
+    tip.replaceChildren(document.createTextNode(d.label + " :"));
+    if (d.negCount !== undefined) {
+      tip.append(line(Number(d.count), seriesLabel), line(Number(d.negCount), negLabel));
+    } else {
+      tip.append(line(Number(d.count)));
+    }
+    if (isLink) {
+      const hint = document.createElement("small");
+      hint.textContent = "Cliquer pour voir la liste";
+      tip.append(hint);
+    }
+
+    const box = slot.querySelector(".hit").getBoundingClientRect();
+    const bar = slot.querySelector(".bar:not(.neg)");
     const top = bar ? bar.getBoundingClientRect().top : box.bottom;
     const origin = chart.getBoundingClientRect();
     tip.style.left = (box.left + box.width / 2 - origin.left) + "px";
@@ -147,11 +199,14 @@
   }
   function hide() { tip.style.display = "none"; }
 
-  svg.querySelectorAll(".hit").forEach(function (rect) {
-    rect.addEventListener("mouseenter", function () { show(rect); });
-    rect.addEventListener("focus", function () { show(rect); });
-    rect.addEventListener("mouseleave", hide);
-    rect.addEventListener("blur", hide);
+  svg.querySelectorAll("g.slot").forEach(function (slot) {
+    slot.querySelectorAll(".hit").forEach(function (rect) {
+      rect.addEventListener("mouseenter", function () { show(slot, rect.classList.contains("link")); });
+      rect.addEventListener("mouseleave", hide);
+    });
+    // Keyboard: focus lands on a link (or on the rect for empty bars)
+    slot.addEventListener("focusin", function (e) { show(slot, e.target.tagName.toLowerCase() === "a"); });
+    slot.addEventListener("focusout", hide);
   });
 })();
 </script>

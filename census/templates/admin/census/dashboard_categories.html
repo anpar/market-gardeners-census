@@ -1,0 +1,88 @@
+{% extends "admin/base_site.html" %}
+{% load l10n %}
+
+{% block extrastyle %}
+{{ block.super }}
+<style>
+  .dash { --bar: #2a78d6; --bar-hover: #1c5cab; --track: #e1e0d9; max-width: 900px; }
+  @media (prefers-color-scheme: dark) {
+    html:not([data-theme="light"]) .dash { --bar: #3987e5; --bar-hover: #6da7ec; --track: #2c2c2a; }
+  }
+  html[data-theme="dark"] .dash { --bar: #3987e5; --bar-hover: #6da7ec; --track: #2c2c2a; }
+
+  .dash-filters { display: flex; flex-wrap: wrap; gap: 16px; align-items: end; margin-bottom: 20px; }
+  .dash-filters label { display: block; font-weight: 600; margin-bottom: 4px; color: var(--body-quiet-color); }
+
+  .dash-kpis { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 20px; }
+  .dash-kpi { border: 1px solid var(--hairline-color); border-radius: 4px; padding: 10px 14px; min-width: 120px; }
+  .dash-kpi .label { color: var(--body-quiet-color); font-size: 0.8125rem; }
+  .dash-kpi .value { color: var(--body-fg); font-size: 1.5rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+
+  .dash-note { color: var(--body-quiet-color); margin: 12px 0 0; }
+
+  /* The chart is a table: one row per category, so it is also the accessible data view */
+  table.categories { width: 100%; border-collapse: collapse; }
+  table.categories th, table.categories td { border: none; background: none; padding: 8px; vertical-align: middle; }
+  table.categories thead th { color: var(--body-quiet-color); font-weight: 600; font-size: 0.8125rem;
+    text-transform: none; border-bottom: 1px solid var(--hairline-color); }
+  table.categories tbody th { font-weight: normal; color: var(--body-fg); white-space: nowrap; text-align: left; }
+  table.categories td.bar-cell { width: 60%; }
+  table.categories td.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; color: var(--body-fg); }
+  .track { height: 20px; background: var(--track); border-radius: 0 4px 4px 0; }
+  /* Square at the baseline (left), 4px rounded data end */
+  .fill { height: 100%; background: var(--bar); border-radius: 0 4px 4px 0; }
+  table.categories tbody tr:hover .fill { background: var(--bar-hover); }
+  table.categories a.bar-link { display: block; }
+  table.categories a.bar-link:focus-visible { outline: 2px solid var(--body-fg); outline-offset: 2px; }
+</style>
+{% endblock %}
+
+{% block breadcrumbs %}
+<div class="breadcrumbs">
+  <a href="{% url 'admin:index' %}">Accueil</a> › Tableau de bord › {{ config.tab }}
+</div>
+{% endblock %}
+
+{% block content %}
+<div id="content-main" class="dash">
+  {% include "admin/census/_dashboard_tabs.html" %}
+
+
+  <div class="dash-kpis">
+    {% for label, value, hint in stats %}
+    <div class="dash-kpi"><div class="label">{{ label }}</div><div class="value">{{ value }}</div></div>
+    {% endfor %}
+  </div>
+
+  <h2>{{ config.heading }}</h2>
+  {% if n_answered %}
+  <table class="categories">
+    <thead>
+      <tr><th scope="col">{{ config.tab }}</th><th scope="col">Part des fermes ayant répondu</th><th scope="col" class="num">Fermes</th></tr>
+    </thead>
+    <tbody>
+      {% for row in rows %}
+      <tr title="{{ row.label }} : {{ row.text }}{% if row.url %} (cliquer pour voir la liste){% endif %}">
+        <th scope="row">{{ row.label }}</th>
+        <td class="bar-cell">
+          {% if row.url %}<a class="bar-link" href="{{ row.url }}" aria-label="{{ row.label }} : {{ row.text }}, voir la liste">{% endif %}
+          <div class="track"{% if not row.url %} role="img" aria-label="{{ row.label }} : {{ row.text }}"{% endif %}>
+            {% localize off %}<div class="fill" style="width: {{ row.bar_width }}%"></div>{% endlocalize %}
+          </div>
+          {% if row.url %}</a>{% endif %}
+        </td>
+        <td class="num">{% if row.url %}<a href="{{ row.url }}">{{ row.text }}</a>{% else %}{{ row.text }}{% endif %}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p>Aucune ferme avec une valeur renseignée.</p>
+  {% endif %}
+
+  {% if n_missing %}
+  <p class="dash-note">{{ n_missing }} ferme{{ n_missing|pluralize }} {{ config.missing_label }} (non comptée{{ n_missing|pluralize }}).
+    Les pourcentages portent sur les {{ n_answered }} fermes ayant répondu.</p>
+  {% endif %}
+</div>
+{% endblock %}

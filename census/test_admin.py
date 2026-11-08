@@ -86,6 +86,23 @@ class AdminPagesTestCase(TestCase):
         self.assertIsNone(self.farm.email)
 
 
+class CensusPerimeterFilterTestCase(TestCase):
+    def test_filter(self):
+        self.client.force_login(make_superuser())
+        public = make_farm(public=True)
+        stopped_hidden = make_farm(public=False, end_year=2022)
+        test_farm = make_farm(public=False)
+        url = reverse("admin:census_farm_changelist")
+
+        def names(**params):
+            return set(self.client.get(url, params).context["cl"].queryset.values_list("pk", flat=True))
+
+        self.assertEqual(names(perimetre="in"), {public.pk, stopped_hidden.pk})
+        self.assertEqual(names(perimetre="out"), {test_farm.pk})
+        self.assertEqual(names(), {public.pk, stopped_hidden.pk, test_farm.pk})
+        self.assertContains(self.client.get(url), "Hors recensement (cachées et actives)")
+
+
 class AdminActionsTestCase(TestCase):
     def setUp(self):
         self.client.force_login(make_superuser())

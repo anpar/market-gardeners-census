@@ -1,7 +1,7 @@
 from django.contrib import admin
 from import_export.widgets import ForeignKeyWidget
 
-from census.models import Municipality, Farm, MarketGardener, OtherLinks, ExpiringUniqueEditLink
+from census.models import Municipality, Farm, MarketGardener, OtherLinks, ExpiringUniqueEditLink, CENSUS_PERIMETER
 
 from import_export import fields, resources
 from import_export.admin import ImportExportModelAdmin
@@ -108,6 +108,35 @@ class FarmResource(resources.ModelResource):
     pour l'admin.
 """
 
+class CensusPerimeterFilter(admin.SimpleListFilter):
+    """Farms counted in the census (public or stopped) vs. hidden active farms (tests, out of perimeter)."""
+    title = "périmètre du recensement"
+    parameter_name = "perimetre"
+
+    def lookups(self, request, model_admin):
+        return [("in", "Dans le recensement"), ("out", "Hors recensement (cachées et actives)")]
+
+    def queryset(self, request, queryset):
+        if self.value() == "in":
+            return queryset.filter(CENSUS_PERIMETER)
+        if self.value() == "out":
+            return queryset.exclude(CENSUS_PERIMETER)
+        return queryset
+
+class MissingFieldFilter(admin.SimpleListFilter):
+    """Farms for which a field of the public form has no answer (linked from the dashboard coverage tab)."""
+    title = "champ non renseigné"
+    parameter_name = "manquant"
+
+    def lookups(self, request, model_admin):
+        from census.dashboard import COVERAGE_FIELDS
+        return [(spec["field"], spec["label"]) for spec in COVERAGE_FIELDS]
+
+    def queryset(self, request, queryset):
+        from census.dashboard import COVERAGE_SPECS, missing_q
+        spec = COVERAGE_SPECS.get(self.value())
+        return queryset.filter(missing_q(spec)) if spec else queryset
+
 @admin.action(description="Rendre publique")
 def make_public(modeladmin, request, queryset):
     queryset.update(public=True)
@@ -195,7 +224,7 @@ class FarmAdmin(ImportExportModelAdmin):
                     'last_update_display')
 
     # TODO: nicer filter https://docs.djangoproject.com/fr/6.0/ref/contrib/admin/filters/
-    list_filter = ['municipality__province', 'edited_by_user', 'end_year', 'flagged', 'production', 'consent']
+    list_filter = [CensusPerimeterFilter, MissingFieldFilter, 'municipality__province', 'edited_by_user', 'end_year', 'flagged', 'production', 'consent']
     ordering = ['-last_update']
     search_fields = ['name', 'email', "municipality__name"]
     actions = [make_public, hide, mark_staff, mark_user, campaign, reminder]

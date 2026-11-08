@@ -1,0 +1,14 @@
+<style>
+  .dash-tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--hairline-color); margin-bottom: 20px; }
+  .dash-tabs a, .dash-tabs span { padding: 8px 14px; border: 1px solid transparent; border-bottom: none;
+    border-radius: 4px 4px 0 0; margin-bottom: -1px; }
+  .dash-scope { color: var(--body-quiet-color); margin: -8px 0 16px; }
+  .dash-tabs span { border-color: var(--hairline-color); background: var(--body-bg); color: var(--body-fg); font-weight: 600; }
+</style>
+<nav class="dash-tabs" aria-label="Tableau de bord">
+  {% for key, label, url in tabs %}
+    {% if key == metric %}<span aria-current="page">{{ label }}</span>
+    {% else %}<a href="{{ url }}">{{ label }}</a>{% endif %}
+  {% endfor %}
+</nav>
+<p class="dash-scope">Le tableau de bord porte sur les <b>fermes actives</b> du recensement (sauf les cessations).</p>

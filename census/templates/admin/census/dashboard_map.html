@@ -1,0 +1,154 @@
+{% extends "admin/base_site.html" %}
+
+{% block extrastyle %}
+{{ block.super }}
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css"
+      integrity="sha512-Zcn6bjR/8RZbLEpLIeOwNtzREBAJnUKESxces60Mpoj+2okopSAcSUIUOseddDm0cxnGQzxIR7vJgsLZbdLE3w=="
+      crossorigin="anonymous" referrerpolicy="no-referrer-when-downgrade" />
+<style>
+  /* Categorical slots 1 (blue) and 2 (orange) of the reference palette */
+  .dash { --validated: #2a78d6; --not-validated: #eb6834; max-width: 1000px; }
+
+  .dash-filters { display: flex; flex-wrap: wrap; gap: 16px; align-items: end; margin-bottom: 16px; }
+  .dash-filters label { display: block; font-weight: 600; margin-bottom: 4px; color: var(--body-quiet-color); }
+
+  .dash-legend { display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center; margin-bottom: 12px; }
+  .dash-legend label { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; color: var(--body-fg); }
+  .dash-legend .count { color: var(--body-quiet-color); font-variant-numeric: tabular-nums; }
+  .swatch { display: inline-block; width: 12px; height: 12px; border-radius: 50%; box-sizing: border-box; }
+  .swatch.validated { background: var(--validated); }
+  .swatch.not-validated { background: var(--not-validated); }
+  .swatch.approximate { background: #fff; border: 2px solid var(--body-quiet-color); }
+
+  #farm-map { height: 620px; border: 1px solid var(--hairline-color); border-radius: 4px; }
+  .dash-note { color: var(--body-quiet-color); margin: 8px 0 0; }
+
+  /* Popup: Leaflet popups are always light, so use fixed ink colours */
+  .farm-popup { font-size: 13px; color: #0b0b0b; min-width: 200px; }
+  .farm-popup h3 { margin: 0 0 6px; font-size: 14px; color: #0b0b0b; background: none; padding: 0; text-transform: none; }
+  .farm-popup dl { display: grid; grid-template-columns: auto 1fr; gap: 2px 10px; margin: 0 0 8px; }
+  .farm-popup dt, .farm-popup dd { margin: 0; padding: 0; line-height: 1.5; }
+  .farm-popup dt { color: #52514e; font-weight: normal; }
+  .farm-popup dd { margin: 0; font-variant-numeric: tabular-nums; }
+  .farm-popup .status { display: inline-flex; align-items: center; gap: 6px; margin-bottom: 6px; }
+  .farm-popup .approx { color: #52514e; font-style: italic; margin: 0 0 6px; }
+</style>
+{% endblock %}
+
+{% block breadcrumbs %}
+<div class="breadcrumbs">
+  <a href="{% url 'admin:index' %}">Accueil</a> › Tableau de bord › Carte
+</div>
+{% endblock %}
+
+{% block content %}
+<div id="content-main" class="dash">
+  {% include "admin/census/_dashboard_tabs.html" %}
+
+
+  <div class="dash-legend" aria-label="Légende">
+    <label><input type="checkbox" data-category="validated" checked>
+      <span class="swatch validated"></span> Validée par le/la maraîcher·ère <span class="count">({{ n_validated }})</span></label>
+    <label><input type="checkbox" data-category="not-validated" checked>
+      <span class="swatch not-validated"></span> Non validée <span class="count">({{ n_not_validated }})</span></label>
+    <span><span class="swatch approximate"></span> Position approximative (centre de la commune) <span class="count">({{ n_approximate }})</span></span>
+  </div>
+
+  <div id="farm-map" role="region" aria-label="Carte des fermes ({{ n_points }} fermes)"></div>
+
+  {% if n_unlocated %}
+  <p class="dash-note">{{ n_unlocated }} ferme{{ n_unlocated|pluralize }} sans coordonnées GPS (ni pour la ferme, ni pour sa commune) non affichée{{ n_unlocated|pluralize }}.</p>
+  {% endif %}
+
+  {{ points|json_script:"farm-points" }}
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"
+        integrity="sha512-BwHfrr4c9kmRkLw6iXFdzcdWV/PGkVgiIyIWLLlTSXzWQzxuSg4DiQUCpauz/EWjgk5TYQqX/kvn9pG1NpYfqg=="
+        referrerpolicy="strict-origin-when-cross-origin"
+        crossorigin=""></script>
+<script>
+(function () {
+  const points = JSON.parse(document.getElementById("farm-points").textContent);
+  const styles = getComputedStyle(document.querySelector(".dash"));
+  const colors = {
+    "validated": styles.getPropertyValue("--validated").trim(),
+    "not-validated": styles.getPropertyValue("--not-validated").trim(),
+  };
+
+  const map = L.map("farm-map").setView([50.220, 4.911], 8);
+  // Same tile setup as the public map (see census/map.html for the referrer policy story)
+  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    maxZoom: 19,
+    attribution: '&copy; <a href="http://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+    referrerPolicy: "strict-origin-when-cross-origin"
+  }).addTo(map);
+
+  // Canvas renderer with a click tolerance: the hit target is bigger than the dot
+  const renderer = L.canvas({ tolerance: 6 });
+  const layers = { "validated": L.layerGroup(), "not-validated": L.layerGroup() };
+
+  // Build the popup with DOM text nodes: farm names come from the public form
+  function el(tag, text, className) {
+    const node = document.createElement(tag);
+    if (text !== undefined) node.textContent = text;
+    if (className) node.className = className;
+    return node;
+  }
+
+  function popup(p, category) {
+    const root = el("div", undefined, "farm-popup");
+    root.appendChild(el("h3", p.name));
+
+    const status = el("div", undefined, "status");
+    const swatch = el("span", undefined, "swatch");
+    swatch.style.background = colors[category];
+    status.append(swatch, document.createTextNode(p.validated ? "Validée par le/la maraîcher·ère" : "Non validée"));
+    root.appendChild(status);
+
+    if (p.approximate) root.appendChild(el("p", "Position approximative (centre de la commune)", "approx"));
+
+    const dl = el("dl");
+    [["Commune", p.municipality],
+     ["Surface", p.area !== null ? p.area + " ha" : "—"],
+     ["ETP rémunérés", p.fte !== null ? p.fte : "—"],
+     ["Production", p.production || "—"]].forEach(function (row) {
+      dl.append(el("dt", row[0]), el("dd", row[1]));
+    });
+    root.appendChild(dl);
+
+    const link = el("a", "Modifier dans l'administration →");
+    link.href = p.admin_url;
+    root.appendChild(link);
+    return root;
+  }
+
+  points.forEach(function (p) {
+    const category = p.validated ? "validated" : "not-validated";
+    const marker = L.circleMarker([p.lat, p.lon], p.approximate ? {
+      // Hollow dot: unknown exact position
+      renderer: renderer, radius: 5, weight: 2.5, color: colors[category], fillColor: "#ffffff", fillOpacity: 1,
+    } : {
+      // Filled dot with a 2px white ring so overlapping dots stay distinct
+      renderer: renderer, radius: 6, weight: 2, color: "#ffffff", fillColor: colors[category], fillOpacity: 1,
+    });
+    marker.bindPopup(function () { return popup(p, category); });
+    marker.bindTooltip(p.name, { direction: "top", offset: [0, -6] });
+    marker.addTo(layers[category]);
+  });
+
+  Object.values(layers).forEach(function (layer) { layer.addTo(map); });
+
+  if (points.length) {
+    map.fitBounds(points.map(function (p) { return [p.lat, p.lon]; }), { padding: [20, 20], maxZoom: 12 });
+  }
+
+  document.querySelectorAll(".dash-legend input[data-category]").forEach(function (box) {
+    box.addEventListener("change", function () {
+      const layer = layers[box.dataset.category];
+      if (box.checked) layer.addTo(map); else map.removeLayer(layer);
+    });
+  });
+})();
+</script>
+{% endblock %}

@@ -79,6 +79,12 @@ class Municipality(models.Model):
     def __str__(self):
         return self.name
 
+# Farms that are part of the census: public farms, plus farms that stopped (they
+# are usually hidden once they end). Hidden farms *without* an end year are test
+# farms or farms outside the census perimeter: they are left out of statistics.
+CENSUS_PERIMETER = Q(public=True) | Q(end_year__isnull=False)
+
+
 class Farm(models.Model):
 
     # FIXME: the links in the help_text are hardcoded (instead of using {% url 'census:listing' %})
