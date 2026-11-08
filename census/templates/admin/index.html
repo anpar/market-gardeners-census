@@ -1,0 +1,15 @@
+{% extends "admin/index.html" %}
+
+{% block content %}
+<div class="dash-link">
+  <div class="module">
+    <table>
+      <caption>Tableau de bord</caption>
+      <tr>
+        <th scope="row"><a href="{% url 'admin-dashboard' %}">Histogramme des surfaces des fermes</a></th>
+      </tr>
+    </table>
+  </div>
+</div>
+{{ block.super }}
+{% endblock %}
