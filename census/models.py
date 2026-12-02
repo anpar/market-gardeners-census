@@ -194,7 +194,7 @@ class Farm(models.Model):
                               help_text="Il s'agit d'une <i>estimation</i> du nombre moyen de personnes travaillant à temps plein sur"
                                         " une année pour la production de légumes. Exemples : <u>vous</u> à temps plein + 1 autre personne"
                                         " à mi-temps toute l'année + 1 saisonnier·ère pour un tiers de l'année = 1 + 1/2 + 1/3 ="
-                                        " environ 1.8 équivalents temps plein rémunérés.")
+                                        " environ 1,8 équivalents temps plein rémunérés.")
 
     @admin.display(description="ETPr", ordering="FTE")
     def fte_display(self):
@@ -204,8 +204,8 @@ class Farm(models.Model):
                                max_digits=4,
                                blank=True,
                                null=True,
-                               verbose_name="Nombre d'équivalents temps plein <b>non</b>-rémunérés <u>dédiés à la production de légumes</u>",
-                               help_text="Idem, mais pour la main d'oeuvre non-rémunérée, en moyenne sur une année."
+                               verbose_name="Nombre d'équivalents temps plein <b>non</b> rémunérés <u>dédiés à la production de légumes</u>",
+                               help_text="Idem, mais pour la main-d'oeuvre non rémunérée, en moyenne sur une année."
                                          " Exemples : aide familiale bénévole, stagiaires, volontaires, etc.")
 
     @admin.display(description="ETPb", ordering="FTEv")
@@ -250,7 +250,7 @@ class Farm(models.Model):
                                            null=True,
                                            verbose_name="Selon vous, quelles devraient être les priorités "
                                                         "de la recherche sur le maraîchage ?",
-                                           help_text="À quels problèmes êtes vous confronté·es ? Qu'aimeriez-vous "
+                                           help_text="À quels problèmes êtes-vous confronté·es ? Qu'aimeriez-vous "
                                                      "améliorer ? Quels sont vos besoins ? Qu'est-ce qui vous serait "
                                                      "utile ?")
 
