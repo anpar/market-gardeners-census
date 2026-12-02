@@ -1,0 +1,38 @@
+{% extends "census/mails/base_mail.html" %}
+
+{% block content %}
+	<p>Cher·ère maraîcher·ère,</p>
+
+	<p>
+		Avant tout, merci d'avoir été si nombreux·ses (plus de <strong>200</strong>&nbsp;!) à participer à la première édition
+		du recensement du maraîchage diversifié et à en faire une réussite&nbsp;! (Et si vous ne l'avez pas encore fait,
+		il n'est jamais trop tard pour valider et compléter les données liées à votre ferme sur la plateforme&nbsp;! Pour ce
+		faire, suivez <a href="{{ unique_edit_url }}">ce lien unique d'édition</a>.)
+	</p>
+
+	<p>
+		Avant l'édition 2027, qui élargira et affinera les questions posées et qui devrait être lancée
+		dans le courant du mois de janvier, il est temps de vous partager les résultats du recensement <b>2026</b>&nbsp;!
+		Ils sont disponibles sous forme de rapport sur <a href="{{ results_url }}">cette page</a>.
+	</p>
+
+	<p>
+		L'objectif à terme de ce recensement annuel est d'aller au-delà de quelques grands chiffres ou d'une liste
+		de producteur·rices pour être un véritable <strong>«&nbsp;observatoire du maraîchage diversifié&nbsp;»</strong>
+		ainsi qu'un espace de rencontres, discussions et collaborations autour du maraîchage diversifié en Wallonie, à Bruxelles
+		et dans les communes à facilités. Nous sommes donc particulièrement ouverts aux collaborations avec les
+		acteur·rices du secteur — ou simplement aux retours, suggestions et remarques —, pour collectivement
+		définir la direction que doit prendre cet «&nbsp;observatoire du maraîchage diversifié&nbsp;» et en faire un
+		outil au service de la filière.
+	</p>
+
+	<p>
+		Je vous souhaite une très belle fin d'année 2026&nbsp;!
+	</p>
+
+	<p>
+		P.S. : si vous n'êtes plus en activité, vous pouvez l'indiquer en cliquant sur
+		<a href="{{ unique_edit_url }}">ce lien unique d'édition</a> et en indiquant l'année de fin d'activité de votre projet.
+		Vous ne serez ainsi plus listé·e sur la plateforme.)
+	</p>
+{% endblock content %}

@@ -216,6 +216,34 @@ def reminder(modeladmin, request, queryset):
                        "reminder",
                        context)
 
+@admin.action(description="Partager les résultats 2026")
+def share_results(modeladmin, request, queryset):
+    for farm in queryset:
+        # Only send to farm with no known end_year and that are public
+        if farm.end_year is None and farm.public:
+            results_url = request.build_absolute_uri(reverse("census:results"))
+            listing_url = request.build_absolute_uri(reverse("census:listing"))
+
+            # Create a new expiring unique edit link, expiring in a month
+            link = ExpiringUniqueEditLink.create(farm=farm, days=30)
+            link.save()
+
+            unique_edit_url = request.build_absolute_uri(reverse("census:update", args=(link.token,)))
+
+            context = {
+                'farm': farm,
+                'results_url': results_url,
+                'unique_edit_url': unique_edit_url,
+                'listing_url': listing_url,
+                'farm_validated_by_user': farm.edited_by_user
+            }
+
+            # FIXME: a try-catch here + message after operation is done ?
+            send_email(farm.email_list(),
+                       "Résultats du recensement 2026 du maraîchage diversifié",
+                       "results",
+                       context)
+
 # TODO: @admin.action create unique expiring link
 
 class FarmAdmin(ImportExportModelAdmin):
