@@ -25,6 +25,8 @@ def index(request):
 def cgu(request):
     return render(request, "census/cgu.html")
 
+def results(request):
+    return render(request, "census/results.html")
 
 class MapView(generic.ListView):
     template_name = "census/map.html"
