@@ -255,7 +255,7 @@ class FarmAdmin(ImportExportModelAdmin):
     list_filter = [CensusPerimeterFilter, MissingFieldFilter, 'municipality__province', 'edited_by_user', 'end_year', 'flagged', 'production', 'consent']
     ordering = ['-last_update']
     search_fields = ['name', 'email', "municipality__name"]
-    actions = [make_public, hide, mark_staff, mark_user, campaign, reminder]
+    actions = [make_public, hide, mark_staff, mark_user, campaign, reminder, share_results]
     list_per_page = 500
 
     formfield_overrides = {
