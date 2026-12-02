@@ -261,6 +261,7 @@ class Farm(models.Model):
     }
 
     cover_crop = models.BooleanField(choices=COVER_CROP,
+                                     blank=True,
                                      null=True,
                                      default=None,
                                      verbose_name="Intégrez-vous des couverts végétaux dans votre rotation ?")
