@@ -1,7 +1,7 @@
 {% extends "census/mails/base_mail.html" %}
 
 {% block content %}
-Chers·ères maraîchers·ères,
+Cher·ères maraîchers·ères,
 
 Avant tout, merci d'avoir été si nombreux·ses (plus de 200 !) à participer à la première édition
 du recensement du maraîchage diversifié et à en faire une réussite ! Et si vous ne l'avez pas encore fait,
