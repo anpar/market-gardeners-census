@@ -35,6 +35,14 @@
 					<a class="nav-link" href="/">Accueil</a>
 				</li>
 				<li class="nav-item">
+					<a class="nav-link" href="{% url 'census:results' %}">
+						<button type="button" class="btn btn-sm btn-success">
+							<span class="badge bg-secondary">New</span> Résultats 2026
+							<i class="bi bi-box-arrow-up-right"></i>
+						</button>
+					</a>
+				</li>
+				<li class="nav-item">
 					<a class="nav-link" href="{% url 'census:listing' %}">Liste</a>
 				</li>
 				<li class="nav-item">
@@ -63,6 +71,13 @@
 	</div>
 </nav>
 
+<!-- Bannière pour annonce (rapport disponible, lancement nouvel campagne, etc.) -->
+<p class="alert alert-success mb-0 rounded-0 text-center py-2" role="alert">
+	<span class="badge bg-secondary">New</span>
+	Le rapport du recensement <b>2026</b>
+	est maintenant <a href="{% url 'census:results' %}">disponible</a>&nbsp;!
+</p>
+
 {% block content %}{% endblock %}
 
 <!-- FOOTER -->
@@ -73,7 +88,7 @@
 			<p>
 				Développé et maintenu par <a href="https://be.linkedin.com/in/anparis" target="_blank">Antoine Paris</a><br>
 				<a href="https://www.pepa.science/" target="_blank">PEPA Lab</a>,
-				<a href="https://www.uclouvain.be/en/research-institutes/eli" target="_blank">Earth and Life Institue</a>,
+				<a href="https://www.uclouvain.be/en/research-institutes/eli" target="_blank">Earth and Life Institute</a>,
 				<a href="https://www.uclouvain.be/fr" target="_blank">UCLouvain</a><br>
 				<small>Ce projet est soutenu par <a href="https://fondsbailletlatour.com/fr" target="_blank">le Fonds Baillet Latour</a></small>
 				<!--<small>Code source disponible sur <a href="https://github.com/anpar/market-gardeners-census" target="_blank">Github</a></small>-->

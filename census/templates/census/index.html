@@ -12,7 +12,7 @@
 				Le recensement du maraîchage <strong>diversifié</strong>
 			</h1>
 			<p>
-				(diversifié = plus de <b>12</b> catégories de <u>légumes</u> cultivées)
+				(diversifié = au moins <b>12</b> catégories de <u>légumes</u> cultivées, voir <a href="#headingTwo">FAQ</a> ci-dessous)
 			</p>
 
 			<p class="lead">
@@ -48,23 +48,25 @@
 </div>
 
 <div class="container mt-4 text-center">
-	<h2>Aidez-nous et contribuez au recensement !</h2>
+	<h2><b>Comment contribuer au recensement&nbsp;?</b></h2>
 
   <div class="row mt-4">
-
     <div class="col-sm">
 	    <h3>Maraîcher·ères</h3>
 
-	    <p class="lead">Il y a plein de façon de contribuer au recensement&nbsp;!</p>
+	    <p class="lead">Il y a plein de façons de contribuer au recensement&nbsp;!</p>
 
 	    <p>
 		    <span class="badge rounded-pill text-bg-primary">1</span> Parcourez <a href="{% url 'census:listing' %}">la liste</a>
-		    ou la <a href="{% url 'census:map' %}">la carte</a> des fermes maraîchères diversifiées et, si vous n'y êtes pas,
+		    ou <a href="{% url 'census:map' %}">la carte</a> des fermes maraîchères diversifiées et, si vous n'y êtes pas,
 		    <a href="{% url 'census:create' %}">ajoutez la vôtre</a>&nbsp;!
 		    <span class="badge rounded-pill text-bg-primary">2</span> Si votre ferme est déjà reprise dans
-		    la liste, modifiez-la pour valider et compléter vos informations.
-		    <span class="badge rounded-pill text-bg-primary">3</span> Parlez-en à vos collègues maraîcher·ères ou
-		    <a href="#contact">contactez-nous</a> pour indiquer les fermes manquantes.
+		    la liste, modifiez-la en cliquant sur
+		    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-pencil" viewBox="0 0 16 16">
+					<path d="M12.146.146a.5.5 0 0 1 .708 0l3 3a.5.5 0 0 1 0 .708l-10 10a.5.5 0 0 1-.168.11l-5 2a.5.5 0 0 1-.65-.65l2-5a.5.5 0 0 1 .11-.168zM11.207 2.5 13.5 4.793 14.793 3.5 12.5 1.207zm1.586 3L10.5 3.207 4 9.707V10h.5a.5.5 0 0 1 .5.5v.5h.5a.5.5 0 0 1 .5.5v.5h.293zm-9.761 5.175-.106.106-1.528 3.821 3.821-1.528.106-.106A.5.5 0 0 1 5 12.5V12h-.5a.5.5 0 0 1-.5-.5V11h-.5a.5.5 0 0 1-.468-.325"/>
+				</svg> à côté du nom de votre ferme pour valider et compléter vos informations.
+		    <span class="badge rounded-pill text-bg-primary">3</span> Parlez-en à vos collègues maraîcher·ères, à vos
+		    ancien·nes stagiaires qui s'installent, etc.
 			</p>
     </div>
 
@@ -72,11 +74,11 @@
 	    <h3>Citoyen·nes</h3>
 
 	    <p class="lead">
-		    Trouvez un·e maraîcher·ères près de chez vous&nbsp;!
+		    Trouvez un·e maraîcher·ère près de chez vous&nbsp;!
 	    </p>
 
 	    <p>
-		    <span class="badge rounded-pill text-bg-success">1</span> Si vous cherchez un·e maraîcher·ères pour vous approvisionner
+		    <span class="badge rounded-pill text-bg-success">1</span> Si vous cherchez un·e maraîcher·ère pour vous approvisionner
 		    localement en légumes frais, consultez <a href="{% url 'census:listing' %}">la liste</a> ou
 		    <a href="{% url 'census:map' %}">la carte</a> pour en trouver dans votre commune&nbsp;!
         <span class="badge rounded-pill text-bg-success">2</span> Si vos maraîcher·ères préféré·es ne se trouvent pas dans
@@ -84,12 +86,51 @@
 			</p>
     </div>
   </div>
+
+  <div class="row mt-4">
+
+    <div class="col-sm">
+	    <h3>Communes, GAL, coopératives, réseaux, etc.</h3>
+
+	    <p class="lead">Là aussi&nbsp;: plein de façons de contribuer au recensement&nbsp;!</p>
+
+	    <p>
+		    <span class="badge rounded-pill text-bg-secondary">1</span> Parcourez <a href="{% url 'census:listing' %}">la liste</a>
+		    ou la <a href="{% url 'census:map' %}">la carte</a> des fermes maraîchères diversifiées et vérifiez si les
+		    fermes de votre territoire ou de votre réseau s'y trouvent. Ce n'est pas le cas&nbsp;? Des erreurs dans la liste&nbsp;?
+		    <a href="#contact">Contactez-nous</a>&nbsp;!
+		    <span class="badge rounded-pill text-bg-secondary">2</span> Parlez du recensement aux maraîcher·ères
+		    de votre territoire ou de votre réseau&nbsp;!
+			</p>
+    </div>
+
+	  <div class="col-sm">
+			<h3>Acteur·rices du secteur</h3>
+
+	    <p class="lead">Nous sommes ouverts aux collaborations&nbsp;!</p>
+
+	    <p>
+		    Nous sommes particulièrement ouverts aux collaborations avec les acteur·rices du secteur
+		    (maraîcher·ères compris&nbsp;!) — ou simplement aux retours, suggestions et remarques —,
+		    pour collectivement définir la direction que doit prendre cet
+		    «&nbsp;<b>observatoire du maraîchage diversifié</b>&nbsp;» et en faire un outil au service de la filière.
+		    N'hésitez donc pas à <a href="#contact">nous contacter</a>&nbsp;!
+			</p>
+    </div>
+  </div>
 </div>
 
 <hr class="my-5">
 
+	<!-- TODO: quand a lieu le recensement pour insister sur son caractère annuel ? -->
+	<!-- TODO: Et après ? (conclusion du rapport) -->
 <div class="container mt-5">
-	<h2 class="text-center mb-4" id="faq">Foire aux questions</h2>
+	<h2 class="text-center mb-4" id="faq"><b>Foire aux questions</b></h2>
+
+	<p class="alert alert-success">
+		Pour plus d'informations, consultez le rapport de la campagne du recensement 2026 disponible
+		dans l'onglet "<a href="{% url 'census:results' %}">Résultats 2026</a>".
+	</p>
 
 	<div class="accordion" id="FAQ">
     <div class="accordion-item">
@@ -99,41 +140,202 @@
           Pourquoi faire un recensement des maraîcher·ères diversifié·es&nbsp;?
         </button>
       </h2>
+
       <div id="collapseOne" class="accordion-collapse collapse" aria-labelledby="headingOne">
         <div class="accordion-body">
 	        <p>
-		        Parce que aujourd'hui, personne ne sait <i>vraiment</i> combien de maraîcher·ères diversifié·es produisent des
-		        légumes en Wallonie. <b>Il n'existe pas de recensement exhaustif</b>. On ne sait donc pas non plus
-		        quelle surface est cultivée par ces maraîcher·ères diversifié·es, combien d'équivalents temps plein travaillent
-		        dans le secteur, combien de maraîcher·ères s'installent chaque année ou au contraire combien cessent
-		        leur activité, etc.
+		        <strong>Les données précises sur le maraîchage diversifié en Wallonie sont rares</strong>.
+		        Concernant le maraîchage (non nécessairement diversifié),
+		        le <a href="https://collegedesproducteurs.be/filieres-agricoles/chiffres-cles/" target="_blank">Collège des producteurs</a>
+		        estime qu'il couvre environ 5&nbsp;000&nbsp;hectares pour 400 producteur·rices,
+            légumes à destination du marché du frais et légumes de garde
+					  confondus.
+		        L'<a href="https://www.apaqw.be/fr/informations-generales-sur-les-legumes" target="_blank">Apaq-W</a>
+		        estime quant à elle que 335 maraîcher·ères (à nouveau, non
+					  nécessairement diversifié·es) se répartissent 4&nbsp;000&nbsp;hectares pour produire
+					  des légumes destinés au marché du frais.
+					  Enfin, en 2025,
+		        <a href="https://www.biowallonie.com/wp-content/uploads/2026/06/ChiffresDuBio2025.pdf" target="_blank">Biowallonie</a>
+		        estimait à 488 hectares la surface cultivée en «&nbsp;maraîchage diversifié et autres légumes&nbsp;» bio.
 	        </p>
+
 	        <p>
-						Collecter ces informations de base sur le secteur du maraîchage diversifié nous semble pertinent pour
-		        plusieurs raisons&nbsp;:
-		        <ul>
-	            <li>servir de vitrine et de promotion pour l'alimentation locale en légumes auprès des maraîcher·ères
-		            diversifié·es en Wallonie et à Bruxelles&nbsp;;</li>
-	            <li>appuyer les combats politiques du secteur du maraîchage diversifié en fournissant des données les plus
-		            complètes possibles sur le secteur&nbsp;;</li>
-	            <li>servir de support à la recherche sur le maraîchage diversifié à l'UCLouvain&nbsp;;</li>
-	            <li>étudier l'évolution du secteur dans le temps (installation, surfaces cultivées, etc.)&nbsp;;</li>
-	            <li>favoriser les collaborations entre maraîcher·ères à l'échelle territoriale en cartographiant les producteurs&nbsp;;</li>
-	            <li>comprendre les priorités des maraîcher·ères en terme de recherche scientifique&nbsp;;</li>
-	            <li>etc. (<a href="#contact">Contactez-nous si vous avez d'autres idées&nbsp;!)</a></li>
-            </ul>
+					  Tous ces chiffres correspondent en fait à des périmètres d'étude différents dont aucun
+					  ne coïncide précisément avec celui de ce recensement. Il en va de même des nombreuses
+					  listes de maraîcher·ères déjà existantes sur Internet qui ne sont, par ailleurs,
+					  en général pas tenues à jour — ce qui est particulièrement problématique dans un
+					  secteur où le taux de renouvellement est assez important.
+					  <strong>Ce recensement concerne spécifiquement <u>les fermes maraîchères
+					  diversifiées</u></strong>,
+					  qu'elles produisent des légumes à destination du marché du frais ou des légumes de garde,
+					  qu'elles soient certifiées bio ou non et quelle que soit leur taille. (Voir question suivante
+		        de la FAQ pour ce que signifie «&nbsp;diversifié&nbsp;».)
+					</p>
+
+					<p>
+						En outre, l'objectif à terme de ce recensement <i>annuel</i> est d'aller au-delà de
+					  quelques grands chiffres ou d'une liste de producteur·rices pour être un véritable
+					  <strong>«&nbsp;observatoire du maraîchage diversifié&nbsp;»</strong> ainsi qu'une future plateforme de
+					  collaboration. Celle-ci permettrait
+					</p>
+
+					<ol>
+					  <li>de suivre l'évolution du secteur dans le temps (nouvelles installations,
+					      cessations d'activités, etc.),</li>
+					  <li>de créer un espace de rencontres, discussions et collaborations autour de la
+					      recherche sur le maraîchage diversifié en Wallonie, et</li>
+					  <li>de contribuer à la reconnaissance politique d'un secteur
+						  <a href="https://www.tandfonline.com/doi/full/10.1080/21683565.2025.2597006" target="_blank">qui en manque</a>
+					      en rendant compte de sa réalité par des données concrètes et à jour.</li>
+					</ol>
+
+	        <p>
+		        Enfin, et même s'il ne s'agit pas là de l'objectif principal du recensement,
+						cette plateforme en ligne peut également servir de vitrine du secteur pour les
+		        citoyen·nes désirant trouver un maraîcher·ère diversifié·e dans leur commune.
 	        </p>
         </div>
       </div>
     </div>
-    <div class="accordion-item">
+
+		<div class="accordion-item">
       <h2 class="accordion-header" id="headingTwo">
         <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo"
                 aria-expanded="false" aria-controls="collapseTwo">
-	        Je suis maraîcher·ères, comment mes données vont-elles être utilisées&nbsp;?
+	        Quand peut-on dire qu'une ferme maraîchère est «&nbsp;diversifiée&nbsp;» ?
         </button>
       </h2>
       <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo">
+        <div class="accordion-body">
+					<p>
+					  La notion de «&nbsp;ferme diversifiée&nbsp;» n'étant pas strictement définie, nous
+					  nous sommes alignés sur les conditions d'accès aux aides de la PAC pour le
+					  groupe de culture «&nbsp;maraîchage diversifié sur petites surfaces&nbsp;» qui fixe
+					  le seuil à «&nbsp;12 catégories différentes de plantes
+					  maraîchères cultivées en permanence entre le 15 juin et le 1<sup>er</sup> octobre, avec, pour
+					  chacune d'elle, une couverture minimale de 1&nbsp;% et maximale de 30&nbsp;% de la
+					  superficie totale de l'exploitation&nbsp;» (voir <a href="https://agriculture.wallonie.be/home/aides/pac-2023-2027-description-des-interventions/soutien-a-l-agriculture-biologique.html" target="_blank">Portail de l'agriculture wallonne</a>.)
+					  En particulier, nous retenons ici la partie la plus facilement vérifiable de cette définition
+					  et considérons comme «&nbsp;diversifiées&nbsp;» les fermes maraîchères <strong>cultivant au
+					  moins 12 catégories différentes de plantes maraîchères</strong>.
+					</p>
+
+	        <p>
+				    Notons que la notion de «&nbsp;catégorie de légumes&nbsp;» ne recouvre pas tout à fait
+				    la notion taxonomique «&nbsp;d'espèce&nbsp;». Les différents choux (brocoli,
+				    chou-fleur, choux de Bruxelles, chou palmier, etc.) sont par exemple
+				    regroupés dans la même catégorie, ce qui est cohérent avec leur appartenance
+				    à la même espèce botanique (<em>Brassica oleracea</em>). En revanche,
+				    les différentes espèces de courges (<em>Cucurbita pepo</em>,
+				    <em>C. moschata</em>, <em>C. maxima</em> et <em>C. ficifolia</em>) ne constituent
+				    qu'une seule catégorie. La liste complète des catégories de plantes
+				    maraîchères admissibles pour l'accès aux aides «&nbsp;maraîchage diversifié sur
+				    petite surface&nbsp;» est accessible
+				    <a href="https://agriculture.wallonie.be/home/aides/pac-2023-2027-description-des-interventions/soutien-a-l-agriculture-biologique.html">ici</a>.
+					</p>
+        </div>
+      </div>
+    </div>
+
+		<div class="accordion-item">
+      <h2 class="accordion-header" id="headingThree">
+        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree"
+                aria-expanded="false" aria-controls="collapseThree">
+	        Pourquoi s'intéresser spécifiquement au maraîchage diversifié&nbsp;?
+        </button>
+      </h2>
+      <div id="collapseThree" class="accordion-collapse collapse" aria-labelledby="headingThree">
+        <div class="accordion-body">
+					<p>
+						Dans <a href="https://ipes-food.org/wp-content/uploads/2024/03/Uniformiteala-Diversite_IPES_FR_Full_web.pdf" target="_blank">son rapport de 2016</a>,
+						l'IPES Food (Panel international
+					  d'experts sur les systèmes alimentaires durables) met en avant la nécessaire
+					  transition d'une agriculture spécialisée et industrialisée vers des systèmes
+					  agroécologiques diversifiés et liste 7 caractéristiques de tels systèmes.
+					  Le maraîchage diversifié en possède en général au moins 5&nbsp;: la diversification
+					  temporelle et spatiale, le recours à des variétés moins homogènes et sélectionnées
+					  sur des critères variés, une forte intensité de main-d'œuvre, peu d'intrants
+					  extérieurs et des produits moins homogènes, souvent destinés à des chaînes de
+					  valeur courtes.
+					</p>
+
+					<p>
+					  De ce fait, et malgré la place relativement faible du maraîchage diversifié
+						dans le paysage agricole wallon (voir "<a href="{% url 'census:results' %}">Résultats 2026</a>"),
+						<strong>nous pensons que le maraîchage diversifié fait partie intégrante de l'éventail des solutions
+					  pour une transition vers des systèmes agroécologiques diversifiés et mérite
+						donc d'être étudié</strong>.
+					</p>
+        </div>
+      </div>
+    </div>
+
+		<div class="accordion-item">
+      <h2 class="accordion-header" id="headingFour">
+        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFour"
+                aria-expanded="false" aria-controls="collapseFour">
+					Pour recenser les fermes maraîchères diversifiées, pourquoi ne pas simplement utiliser les codes NACEBEL,
+	        la liste des opérateurs AFSCA ou encore les déclarations de superficie de la PAC&nbsp;?
+        </button>
+      </h2>
+      <div id="collapseFour" class="accordion-collapse collapse" aria-labelledby="headingFour">
+        <div class="accordion-body">
+					<p>
+					  Les activités des entreprises enregistrées à la Banque-Carrefour des Entreprises
+					  (BCE) sont classifiées à l'aide de codes «&nbsp;NACEBEL&nbsp;».
+					  Les fermes maraîchères étant des entreprises, elles sont enregistrées à la BCE avec
+					  un code NACEBEL spécifique à leur activité («&nbsp;0113 - Culture de
+					  légumes, de melons, de racines et de tubercules&nbsp;»).
+					  L'<a href="https://kbopub.economie.fgov.be/kbopub/zoekactiviteitform.html">outil
+					  public de la BCE de recherche par code d'activité</a> permet alors en théorie
+					  de trouver toutes les fermes maraîchères. Cet outil a été testé sur différentes
+					  communes pour lesquelles le nombre de fermes maraîchères diversifiées était déjà
+					  connu et a systématiquement renvoyé un nombre d'entreprises utilisant le code
+					  NACEBEL 0113 largement supérieur. De la même manière, les maraîcher·ères (comme
+					  n'importe quel professionnel exerçant une activité dans la production primaire)
+					  doivent être enregistré·es auprès de l'AFSCA avec le code d'activité «&nbsp;589 - Culture
+					  maraîchère&nbsp;». La liste des entreprises et établissements enregistrés auprès
+					  de l'AFSCA, <a href="https://favv-afsca.be/fr/open-data/afsca-operateurs">publiquement
+					  accessible</a>, compte 5&nbsp;137 opérateurs avec ce code d'activité.
+					  Dans un cas comme dans l'autre, le code d'activité n'est donc pas assez spécifique
+					  pour permettre d'isoler les fermes maraîchères <em>diversifiées</em>. Le travail de
+					  tri résultant de l'une ou l'autre de ces approches aurait alors été prohibitif.
+					  Par ailleurs, la liste publique des opérateurs enregistrés auprès de l'AFSCA ne
+					  donne pas accès aux coordonnées permettant d'entrer en contact avec les opérateurs
+					  listés.
+					</p>
+
+					<p>
+					  Enfin, les agriculteur·rices cultivant des parcelles agricoles doivent
+					  chaque année compléter une déclaration de superficie et la transmettre à l'Organisme
+					  payeur de Wallonie du SPW ARNE. Cela leur permet notamment de demander les aides agricoles.
+					  Chaque surface déclarée est associée à un code culture. Le code culture «&nbsp;967 -
+					  Petit maraîchage diversifié en bio&nbsp;», se rapproche le plus du périmètre
+					  de ce recensement. Néanmoins, il ne concerne que les fermes maraîchères diversifiées
+					  (1) certifiées bio et (2) de 3 hectares maximum. Si
+					  la grande majorité des fermes maraîchères diversifiées font moins de 3 hectares (voir
+						"<a href="{% url 'census:results' %}">Résultats 2026</a>"), environ un tiers n'est en
+						revanche pas certifié bio. Ce code culture est donc trop sélectif
+					  et excluerait une partie des fermes maraîchères diversifiées que l'on cherche à recenser.
+					  À l'inverse, le code culture «&nbsp;951 - Autres légumes plein air&nbsp;» n'est pas assez
+					  spécifique pour permettre d'isoler les fermes maraîchères diversifiées et aboutirait,
+					  comme les codes NACEBEL ou les enregistrements auprès de l'AFSCA, à un nombre de fermes
+					  trop élevé. Par ailleurs, il arrive que les maraîcher·ères sur petites surfaces
+					  ne remplissent pas leur déclaration de superficie.
+					  Enfin, et surtout, les données des déclarations de superficie ne sont pas publiquement accessibles.
+					</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="accordion-item">
+      <h2 class="accordion-header" id="headingFive">
+        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFive"
+                aria-expanded="false" aria-controls="collapseFive">
+	        Je suis maraîcher·ère, comment mes données vont-elles être utilisées&nbsp;?
+        </button>
+      </h2>
+      <div id="collapseFive" class="accordion-collapse collapse" aria-labelledby="headingTwo">
         <div class="accordion-body">
           <p>
 						Seules les informations affichées dans <a href="{% url 'census:listing' %}">la liste</a> (nom de la ferme,
@@ -142,26 +344,71 @@
 	          consentement.
           </p>
 	        <p>
-		        Vos données pourront par exemple utilisées pour obtenir des statistiques sur le secteur (surface cultivée
-		        totale, nombre total d'équivalents temps plein dans le secteur, etc.). Un rapport annuel sur les statistiques
-		        du maraîchage diversifié en Wallonie sera publié sur ce site web.
+		        Vos données pourront par exemple être utilisées pour obtenir des statistiques sur le secteur (surface cultivée
+		        totale, nombre total d'équivalents temps plein dans le secteur, etc.). Un rapport annuel présentant les résultats
+		        du recensement sera publié sur cette plateforme et communiqué aux maraîcher·ères
+		        recensé·es. Le rapport pour l'édition 2026 du recensement est disponible <a href="{% url 'census:results' %}">ici</a>.
 	        </p>
 	        <p>
 		        Si vous l'acceptez (en cochant la case correspondante dans le formulaire d'ajout/d'édition de votre ferme),
 		        votre adresse e-mail et/ou votre numéro de téléphone pourront être utilisés par l'UCLouvain pour vous
-		        contacter pour des questions liées à la recherche.
+		        contacter pour des questions liées à la recherche. (Notez que cela n'engage à rien d'autre&nbsp;: vous pouvez
+		        évidemment toujours refuser nos éventuelles sollicitations par la suite&nbsp;!)
+	        </p>
+	        <p>
+		        Les conditions générales d'utilisation de la plateforme sont accessibles <a href="{% url 'census:cgu' %}">ici</a>.
 	        </p>
         </div>
       </div>
     </div>
+
 		<div class="accordion-item">
-      <h2 class="accordion-header" id="headingFour">
-        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFour"
-                aria-expanded="false" aria-controls="collapseFour">
+      <h2 class="accordion-header" id="headingWhen">
+        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseWhen"
+                aria-expanded="false" aria-controls="collapseWhen">
+	        Quand a lieu ce recensement&nbsp;?
+        </button>
+      </h2>
+      <div id="collapseWhen" class="accordion-collapse collapse" aria-labelledby="headingWhen">
+        <div class="accordion-body">
+	        <p>
+		        Le recensement a lieu au début de <b>chaque année</b>. La plateforme de recensement reste néanmoins "ouverte"
+	          en permanence et les maraîcher·ères peuvent consulter ou modifier les données liées à leur ferme à tout moment.
+	        </p>
+	        <p>
+		        À chaque campagne, les questions posées sur la plateforme s'étofferont et s'affineront pour accroître la
+		        connaissance des caractéristiques du secteur. L'objectif à terme est en effet de faire de cette plateforme
+		        un véritable <strong>«&nbsp;observatoire du maraîchage diversifié&nbsp;»</strong>. (Voir
+		        «&nbsp;<a href="#headingOne">Pourquoi faire un recensement des maraîcher·ères diversifié·es&nbsp;?</a>&nbsp;» plus haut dans la FAQ.)
+	        </p>
+        </div>
+      </div>
+    </div>
+
+		<div class="accordion-item">
+      <h2 class="accordion-header" id="headingEight">
+        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseEight"
+                aria-expanded="false" aria-controls="collapseEight">
+	        Les résultats de ce recensement sont-ils publiques&nbsp;?
+        </button>
+      </h2>
+      <div id="collapseEight" class="accordion-collapse collapse" aria-labelledby="headingEight">
+        <div class="accordion-body">
+					Oui, un rapport présentant les principaux résultats du recensement sera publié chaque année
+	        sur cette plateforme et communiqué aux maraîcher·ères recensé·es sur la plateforme et plus
+	        largement. Le rapport pour l'édition 2026 du recensement est disponible <a href="{% url 'census:results' %}">ici</a>.
+        </div>
+      </div>
+    </div>
+
+		<div class="accordion-item">
+      <h2 class="accordion-header" id="headingSix">
+        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSix"
+                aria-expanded="false" aria-controls="collapseSix">
 	        N'existe-t-il pas déjà d'autres plateformes similaires listant des maraîcher·ères&nbsp;?
         </button>
       </h2>
-      <div id="collapseFour" class="accordion-collapse collapse" aria-labelledby="headingFour">
+      <div id="collapseSix" class="accordion-collapse collapse" aria-labelledby="headingSix">
         <div class="accordion-body">
 	        <p>
 		        Il existe effectivement différentes listes de maraîcher·ères éparpillées sur internet :
@@ -189,7 +436,7 @@
 
 	        <p>
 		        Ces listes ont d'ailleurs servi de base au recensement des fermes maraîchères diversifiées présent sur cette
-		        plateforme.
+		        plateforme. (Voir section "Méthodologie" dans le <a href="{% url 'census:results' %}">Rapport 2026</a>.)
 	        </p>
 
 	        <p>
@@ -201,23 +448,29 @@
       </div>
     </div>
     <div class="accordion-item">
-      <h2 class="accordion-header" id="headingThree">
-        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree"
-                aria-expanded="false" aria-controls="collapseThree">
+      <h2 class="accordion-header" id="headingSeven">
+        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSeven"
+                aria-expanded="false" aria-controls="collapseSeven">
 	        Qui est à l'origine de ce recensement ?
         </button>
       </h2>
-      <div id="collapseThree" class="accordion-collapse collapse" aria-labelledby="headingThree">
+      <div id="collapseSeven" class="accordion-collapse collapse" aria-labelledby="headingSeven">
         <div class="accordion-body">
 	        <p>
 		        Je m'appelle Antoine Paris. Après trois années chez un maraîcher diversifié, je travaille maintenant en tant
 		        qu'assistant d'enseignement à <a href="https://www.uclouvain.be/fr/facultes/agro" target="_blank">la faculté
-		        des bio-ingénieur·es de l'UCLouvain</a> et commence en parallèle une thèse de doctorat à l'UCLouvain, au département
+		        des bio-ingénieur·es de l'UCLouvain</a> et mène en parallèle une thèse de doctorat à l'UCLouvain, au
 		        <a href="https://www.uclouvain.be/en/research-institutes/eli" target="_blank">Earth and Life Institute</a>
 		        dans le groupe de recherche <a href="https://www.pepa.science/" target="_blank">PEPA</a>
 		        (Plant Ecology, ecoPhysiology and Sustainable Agriculture).
-		        Dans ma thèse, je m'intéresserai à la <strong>qualité biologique des sols</strong> en maraîchage diversifié
-		        Cette plateforme de recensement s'inscrit dans le cadre de cette thèse.
+		        Dans ma thèse, je m'intéresse à l'impact des <strong>pratiques agricoles</strong> des maraîcher·ères diversifié·es
+		        sur la <strong>santé des sols</strong>.
+	        </p>
+
+	        <p>
+		        Cette plateforme de recensement s'inscrit dans le cadre de cette thèse
+		        et dans <strong>un projet plus global de création d'un espace de rencontres, discussions et collaborations autour
+		        du maraîchage diversifié en Wallonie</strong>.
 	        </p>
         </div>
       </div>
@@ -228,10 +481,7 @@
 <hr class="my-5">
 
 <div class="container mt-5 text-center">
-	<h2 class="text-center mb-4" id="contact">Contact</h2>
-	<p class="mb-4">
-		Questions, remarques ou suggestions&nbsp;?
-	</p>
+	<h2 class="text-center mb-4" id="contact"><b>Contactez-nous&nbsp;!</b></h2>
 	<div class="row">
 		<div class="col-sm">
 			<p>
