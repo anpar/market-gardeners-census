@@ -254,7 +254,7 @@ class FarmAdmin(ImportExportModelAdmin):
     # TODO: nicer filter https://docs.djangoproject.com/fr/6.0/ref/contrib/admin/filters/
     list_filter = [CensusPerimeterFilter, MissingFieldFilter, 'municipality__province', 'edited_by_user', 'end_year', 'flagged', 'production', 'consent']
     ordering = ['-last_update']
-    search_fields = ['name', 'email', "municipality__name"]
+    search_fields = ['name', 'email', "municipality__name", "marketgardener__email"]
     actions = [make_public, hide, mark_staff, mark_user, campaign, reminder, share_results]
     list_per_page = 500
 
