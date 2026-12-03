@@ -119,44 +119,6 @@
 					</div>
 				</fieldset>
 
-				<!-- TODO: make it work some day
-				<fieldset class="row border rounded-3 p-3 mt-4 bg-body-tertiary">
-					<legend>Maraîcher·ères associé·es à cette ferme</legend>
-					{{ formset_mg.management_form }}
-					{% for form in formset_mg %}
-						{{ form.id }}
-						<div class="col-md-6">
-							{% show_field form.firstname %}
-						</div>
-						<div class="col-md-6">
-							{% show_field form.lastname %}
-						</div>
-						<div class="col-md-6">
-							{% show_field form.email %}
-						</div>
-						<div class="col-md-6">
-							{% show_field form.phone %}
-						</div>
-						<div class="col-md-6 mt-3 text-danger">
-							{% show_field form.DELETE %}
-						</div>
-
-						{% if not forloop.last %}
-							<hr class="my-4">
-						{% endif %}
-					{% endfor %}
-
-					<div class="col-md-12 mt-3">
-						<a class="btn btn-success">
-							Ajouter un·e maraîcher·ère
-							<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-plus" viewBox="0 0 16 16">
-	              <path d="M8 4a.5.5 0 0 1 .5.5v3h3a.5.5 0 0 1 0 1h-3v3a.5.5 0 0 1-1 0v-3h-3a.5.5 0 0 1 0-1h3v-3A.5.5 0 0 1 8 4"/>
-							</svg>
-						</a>
-					</div>
-				</fieldset>
-				-->
-
 				<fieldset class="row border rounded-3 p-3 mt-4 bg-body-tertiary">
 					<legend>Contacts et conditions générales d'utilisation</legend>
 

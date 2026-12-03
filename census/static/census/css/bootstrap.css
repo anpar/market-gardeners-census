@@ -12052,7 +12052,8 @@ textarea.form-control-lg {
  */
 .home-page-bg {
     /*background-image: url("../bg.webp");*/
-    background-image: url("../bg-compressed.jpg");
+    /*background-image: url("../bg-compressed.jpg");*/
+    background-image: url("../banner-compressed.jpg");
     background-size: cover;
 }
 

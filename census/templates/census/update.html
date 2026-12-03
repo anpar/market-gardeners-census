@@ -12,11 +12,15 @@
 	<h1>Modifier les informations d'une ferme</h1>
 
 	{% if display_form %}
+		<!-- FIXME : Redondant avec le message dans farm_form dans le premier fieldset + confusant car la boîte rouge reste quand
+		"Modifications enregistrées !" apparaît en vert en dessous ? -->
+		<!--
 		<p class="alert alert-danger" role="alert">
 			Par « ferme maraîchère diversifiée », nous entendons une ferme qui <b>produit</b> et vend <u>à titre professionnel</u>
 			un minimum de <b>12 catégories de légumes</b>. Si ce n'est pas votre cas mais que vous êtes repris sur cette
 			plateforme, merci de <a href="/#contact">nous contacter</a>.
 		</p>
+		-->
 	{% else %}
 		<p class="alert alert-danger" role="alert">
 			{% if farm is not None %}
